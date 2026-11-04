@@ -139,8 +139,13 @@ export function CategoryField({
     await loadCustomOptions();
   };
 
-  const canEditType = mode === "create" || !cat.is_global;
-  const canRename   = canEditType && !locked;
+  // The category structure (rename, delete, change type, custom options) can
+  // only be changed in the add item modal. In the open item modal a field only
+  // lets you fill in its value.
+  const canEditStructure = mode === "create";
+  const canEditType      = canEditStructure;
+  const canDelete        = canEditStructure;
+  const canRename        = canEditStructure && !locked;
 
   const handleRenameSave = async () => {
     const trimmed = titleDraft.trim();
@@ -690,11 +695,9 @@ export function CategoryField({
     );
   };
 
-  const hasAnyButton =
-    (canRename && !editingTitle) ||
-    (mode === "create" || (mode === "edit" && !cat.is_global)) ||
-    canEditType ||
-    (cat.type === "custom" && canEditType && !locked);
+  // The "⋯" button only exists when there is something to do behind it,
+  // which is only the case in the add item modal.
+  const hasAnyButton = canEditStructure;
 
   return (
     <div className="category-input-row">
@@ -725,7 +728,7 @@ export function CategoryField({
           </div>
         )}
 
-        {showButtons && !editingTitle && (
+        {showButtons && hasAnyButton && !editingTitle && (
           <div className="category-header-buttons">
             {canRename && (
               <button className="btn-rename"
@@ -734,7 +737,7 @@ export function CategoryField({
                 ✏️
               </button>
             )}
-            {(mode === "create" || (mode === "edit" && !cat.is_global)) && (
+            {canDelete && (
               <button className="btn-delete" onClick={onDelete}>🗑</button>
             )}
             {canEditType && (

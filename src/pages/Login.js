@@ -51,7 +51,9 @@ function makeInitialData() {
 }
 
 // One field inside the editor. Mirrors CategoryField, minus photo/file uploads.
-function DemoField({ cat, value, locked, onChange, onRename, onDelete, onChangeType, onAddOption, onDeleteOption }) {
+// canEditStructure is true only in the add item modal. In the open item modal
+// it is false, so the field only lets you fill in its value.
+function DemoField({ cat, value, locked, canEditStructure, onChange, onRename, onDelete, onChangeType, onAddOption, onDeleteOption }) {
   const [showTools, setShowTools] = useState(false);
   const [renaming, setRenaming]   = useState(false);
   const [titleDraft, setTitleDraft] = useState(cat.title);
@@ -93,6 +95,8 @@ function DemoField({ cat, value, locked, onChange, onRename, onDelete, onChangeT
     );
   };
 
+  const toolsAllowed = canEditStructure && !locked;
+
   return (
     <div className="demo-field">
       <div className="demo-field-side">
@@ -108,7 +112,7 @@ function DemoField({ cat, value, locked, onChange, onRename, onDelete, onChangeT
         ) : (
           <>
             <label>{cat.title}</label>
-            {!locked && (
+            {toolsAllowed && (
               <button className="demo-icon-btn" onClick={() => setShowTools(p => !p)} title="Options">
                 {showTools ? "✕" : "⋯"}
               </button>
@@ -117,7 +121,7 @@ function DemoField({ cat, value, locked, onChange, onRename, onDelete, onChangeT
         )}
       </div>
 
-      {showTools && !locked && !renaming && (
+      {showTools && toolsAllowed && !renaming && (
         <div className="demo-tools">
           <button className="demo-btn demo-btn-small" onClick={() => { setRenaming(true); setShowTools(false); }}>Rename</button>
           <select className="demo-input demo-type-select" value={cat.type}
@@ -131,7 +135,7 @@ function DemoField({ cat, value, locked, onChange, onRename, onDelete, onChangeT
       </div>
 
       <div className="demo-field-main">
-      {cat.type === "custom" && showTools && !locked && (
+      {cat.type === "custom" && showTools && toolsAllowed && (
         <div className="demo-options-manager">
           {cat.options.length === 0 && <span className="demo-muted">No options yet</span>}
           {cat.options.map(o => (
@@ -177,6 +181,10 @@ function DemoTool() {
   const [showTemplates, setShowTemplates] = useState(false);
 
   const filtered = items.filter(i => i.title.toLowerCase().startsWith(search.toLowerCase()));
+
+  // Category structure (add, rename, delete, change type, options, templates)
+  // can only be changed in the add item modal.
+  const isCreate = editor?.mode === "create";
 
   const openCreate = () => {
     setDraftTitle(""); setDraftValues({}); setLocked(false);
@@ -324,6 +332,7 @@ function DemoTool() {
                 cat={cat}
                 value={draftValues[cat.id]}
                 locked={locked}
+                canEditStructure={isCreate}
                 onChange={(v) => setDraftValues(prev => ({ ...prev, [cat.id]: v }))}
                 onRename={(t) => updateCategory(cat.id, { title: t })}
                 onDelete={() => deleteCategory(cat)}
@@ -333,16 +342,20 @@ function DemoTool() {
               />
             ))}
 
-            <div className="demo-add-row">
-              <input className="demo-input" placeholder="New category" value={newCatTitle}
-                onChange={(e) => setNewCatTitle(e.target.value)}
-                onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addCategory(newCatTitle); setNewCatTitle(""); } }} />
-              <button className="demo-btn" onClick={() => { addCategory(newCatTitle); setNewCatTitle(""); }}>Add</button>
-            </div>
+            {isCreate && (
+              <div className="demo-add-row">
+                <input className="demo-input" placeholder="New category" value={newCatTitle}
+                  onChange={(e) => setNewCatTitle(e.target.value)}
+                  onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addCategory(newCatTitle); setNewCatTitle(""); } }} />
+                <button className="demo-btn" onClick={() => { addCategory(newCatTitle); setNewCatTitle(""); }}>Add</button>
+              </div>
+            )}
 
             <div className="demo-actions">
               <button className="demo-btn" onClick={closeEditor}>Close</button>
-              <button className="demo-btn" onClick={() => setShowTemplates(true)}>Templates</button>
+              {isCreate && (
+                <button className="demo-btn" onClick={() => setShowTemplates(true)}>Templates</button>
+              )}
               <button className="demo-btn demo-btn-primary" onClick={save}>
                 {editor.mode === "create" ? "Create item" : "Save changes"}
               </button>
@@ -351,7 +364,7 @@ function DemoTool() {
         </div>
       )}
 
-      {showTemplates && (
+      {showTemplates && isCreate && (
         <div className="demo-overlay demo-overlay-top">
           <div className="demo-modal demo-modal-small">
             <h3>Templates</h3>

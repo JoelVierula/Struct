@@ -330,7 +330,10 @@ export default function ItemEditorModal({
   };
 
   // ---------------- ADD CATEGORY ----------------
+  // Only available in the add item modal, so the new category is always shared
+  // by all items.
   const addCategory = async () => {
+    if (mode !== "create") return;
     if (!newCategoryTitle.trim()) return;
 
     const { data, error } = await supabase
@@ -339,26 +342,13 @@ export default function ItemEditorModal({
         id: uuidv4(),
         title: newCategoryTitle,
         listing_uuid: listingId,
-        is_global: mode === "create",
+        is_global: true,
         order: categories.length
       })
       .select()
       .single();
 
     if (error) return console.error(error);
-
-    if (mode === "edit" && activeItem?.id) {
-      const { error: linkError } = await supabase
-        .from("item_values")
-        .insert({
-          id: uuidv4(),
-          item_id: activeItem.id,
-          category_id: data.id,
-          value: ""
-        });
-
-      if (linkError) console.error(linkError);
-    }
 
     setCategories((prev) => [...prev, data]);
     setCategoryValues((prev) => ({ ...prev, [data.id]: "" }));
@@ -427,18 +417,20 @@ export default function ItemEditorModal({
             ))}
           </div>
 
-          {/* ADD CATEGORY */}
-          <div className="add-category-row">
-            <input
-              value={newCategoryTitle}
-              onChange={(e) => setNewCategoryTitle(e.target.value)}
-              className="input"
-              placeholder="New category"
-            />
-            <button className="btn" onClick={addCategory}>
-              Add
-            </button>
-          </div>
+          {/* ADD CATEGORY (add item modal only) */}
+          {mode === "create" && (
+            <div className="add-category-row">
+              <input
+                value={newCategoryTitle}
+                onChange={(e) => setNewCategoryTitle(e.target.value)}
+                className="input"
+                placeholder="New category"
+              />
+              <button className="btn" onClick={addCategory}>
+                Add
+              </button>
+            </div>
+          )}
 
           {/* ACTIONS */}
           <div className="modal-actions">
@@ -469,7 +461,7 @@ export default function ItemEditorModal({
       </div>
 
       {/* TEMPLATES MODAL */}
-      {showTemplates && (
+      {showTemplates && mode === "create" && (
         <TemplatesModal
           onClose={() => setShowTemplates(false)}
           onApply={handleApplyTemplate}
