@@ -407,6 +407,17 @@ export default function LoginPage() {
 
   const [registrationError, setRegistrationError] = useState("");
 
+  // SAVE AFFILIATE REF (when someone arrives through an affiliate link)
+  useEffect(() => {
+    const ref = new URLSearchParams(window.location.search).get("ref");
+    if (ref) {
+      localStorage.setItem(
+        "affiliate_ref",
+        JSON.stringify({ code: ref.trim().toLowerCase(), ts: Date.now() })
+      );
+    }
+  }, []);
+
   // CHECK SAVED SESSION
   useEffect(() => {
     const checkSession = async () => {
@@ -518,12 +529,21 @@ export default function LoginPage() {
     e.preventDefault();
     if (!validateRegistration()) return;
 
+    // Read the saved affiliate code (valid for 60 days)
+    let ref = null;
+    try {
+      const saved = JSON.parse(localStorage.getItem("affiliate_ref"));
+      const sixtyDays = 60 * 24 * 60 * 60 * 1000;
+      if (saved && Date.now() - saved.ts < sixtyDays) ref = saved.code;
+    } catch {}
+
     const { error } = await supabase.auth.signUp({
       email: registrationData.email,
       password: registrationData.password,
       options: {
         data: {
-          name: registrationData.name
+          name: registrationData.name,
+          ref
         }
       }
     });

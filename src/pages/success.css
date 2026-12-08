@@ -1,0 +1,107 @@
+/* SUCCESS PAGE
+   Matches the site theme: gray-to-navy gradient, navy glass card, blue buttons.
+   Classes are prefixed with success- so they can't clash with .btn / .modal etc. */
+
+.success-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background: linear-gradient(to right, gray, #0D1F44);
+  font-family: Arial, sans-serif;
+}
+
+.success-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  max-width: 480px;
+  padding: 48px 40px;
+  box-sizing: border-box;
+  text-align: center;
+  color: white;
+  background-color: rgba(13, 31, 68, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.success-icon {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+}
+
+.success-title {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.success-btn {
+  display: inline-block;
+  padding: 12px 28px;
+  background-color: #1054E4;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.success-btn:hover {
+  background-color: white;
+  color: #0D1F44;
+}
+
+.success-btn:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+/* TABLETS */
+@media (max-width: 768px) {
+  .success-card {
+    padding: 40px 28px;
+  }
+
+  .success-title {
+    font-size: 30px;
+  }
+}
+
+/* PHONES */
+@media (max-width: 480px) {
+  .success-page {
+    padding: 16px;
+  }
+
+  .success-card {
+    padding: 32px 20px;
+    gap: 20px;
+  }
+
+  .success-icon {
+    width: 60px;
+    height: 60px;
+  }
+
+  .success-title {
+    font-size: 26px;
+  }
+
+  .success-btn {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+  }
+}

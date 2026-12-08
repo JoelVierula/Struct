@@ -7,6 +7,10 @@ import Calendar from './pages/Calendar';
 import Login from './pages/Login';
 import ResetPassword from './pages/ResetPassword';
 import Page1 from './pages/page1';
+import Affiliate from './pages/Affiliate';
+import Success from './pages/success1.jsx';
+
+console.log('Success import:', Success);
 
 export default function App() {
   const [items, setItems] = useState([]);
@@ -20,6 +24,8 @@ export default function App() {
         <Route path="/listing/:id" element={<ListingPage />} />
         <Route path="/calendar" element={<Calendar />} />
         <Route path="/reset-password" element={<ResetPassword />} />
+        <Route path="/affiliate" element={<Affiliate />} />
+        <Route path="/success" element={<Success />} />
       </Routes>
     </BrowserRouter>
   );

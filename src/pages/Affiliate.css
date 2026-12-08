@@ -1,0 +1,236 @@
+/* AFFILIATE PAGE
+   Matches the site theme: gray-to-navy gradient, navy glass cards, blue buttons.
+   Classes are prefixed with affiliate- so they can't clash with .btn / .modal etc. */
+
+.affiliate-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 24px;
+  background: linear-gradient(to right, gray, #0D1F44);
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.affiliate-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* HEADER */
+.affiliate-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.affiliate-title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.affiliate-subtitle {
+  margin: 32px 0 12px 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* BUTTONS */
+.affiliate-btn {
+  padding: 10px 18px;
+  background-color: #1054E4;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.affiliate-btn:hover {
+  background-color: white;
+  color: #0D1F44;
+}
+
+.affiliate-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.affiliate-btn:disabled:hover {
+  background-color: #1054E4;
+  color: white;
+}
+
+.affiliate-btn:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+/* CARDS */
+.affiliate-card {
+  padding: 20px 24px;
+  box-sizing: border-box;
+  background-color: rgba(13, 31, 68, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.affiliate-card-wide {
+  margin-bottom: 20px;
+}
+
+.affiliate-label {
+  margin-bottom: 8px;
+  font-size: 14px;
+  opacity: 0.75;
+}
+
+.affiliate-value {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.affiliate-text {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.affiliate-text + .affiliate-row {
+  margin-top: 12px;
+}
+
+.affiliate-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.affiliate-link {
+  padding: 6px 10px;
+  background-color: rgba(0, 0, 0, 0.3);
+  border-radius: 6px;
+  font-size: 14px;
+  word-break: break-all;
+}
+
+/* TOTALS */
+.affiliate-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.affiliate-stats .affiliate-card {
+  flex: 1 1 160px;
+  min-width: 160px;
+}
+
+/* TABLE */
+.affiliate-table-wrap {
+  overflow-x: auto;
+  padding: 8px 16px;
+  background-color: rgba(13, 31, 68, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.affiliate-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.affiliate-table th {
+  padding: 10px 8px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0.75;
+  white-space: nowrap;
+}
+
+.affiliate-table td {
+  padding: 10px 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  white-space: nowrap;
+}
+
+.affiliate-table tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* MESSAGES */
+.affiliate-muted {
+  opacity: 0.75;
+}
+
+.affiliate-note {
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 1.5;
+  opacity: 0.75;
+}
+
+.affiliate-error {
+  color: #ff9a9a;
+}
+
+/* TABLETS */
+@media (max-width: 768px) {
+  .affiliate-page {
+    padding: 20px;
+  }
+
+  .affiliate-title {
+    font-size: 26px;
+  }
+
+  .affiliate-subtitle {
+    font-size: 21px;
+  }
+}
+
+/* PHONES */
+@media (max-width: 480px) {
+  .affiliate-page {
+    padding: 16px;
+  }
+
+  .affiliate-header {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .affiliate-title {
+    font-size: 22px;
+  }
+
+  .affiliate-card {
+    padding: 16px;
+  }
+
+  .affiliate-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .affiliate-btn {
+    width: 100%;
+  }
+
+  .affiliate-value {
+    font-size: 24px;
+  }
+}

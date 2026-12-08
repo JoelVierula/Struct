@@ -21,6 +21,9 @@ export default function Home() {
   const [profile, setProfile] = useState(null);
   const [timeLeft, setTimeLeft] = useState('');
 
+  // Affiliate: true only if this user is in the affiliates table
+  const [isAffiliate, setIsAffiliate] = useState(false);
+
   // Password: setting
   const [passwordModalOpen, setPasswordModalOpen] = useState(false);
   const [itemToPassword, setItemToPassword] = useState(null);
@@ -38,6 +41,7 @@ export default function Home() {
   useEffect(() => {
     fetchItems(setItems, setLoading);
     fetchProfile();
+    checkAffiliate();
   }, []);
 
   // =========================
@@ -54,6 +58,19 @@ export default function Home() {
       .single();
 
     setProfile(data);
+  };
+
+  // =========================
+  // CHECK IF THE USER IS AN AFFILIATE
+  // (the database only returns the logged-in user's own affiliate row)
+  // =========================
+  const checkAffiliate = async () => {
+    const { data } = await supabase
+      .from('affiliates')
+      .select('id')
+      .limit(1);
+
+    setIsAffiliate(!!data && data.length > 0);
   };
 
   // =========================
@@ -256,6 +273,11 @@ export default function Home() {
 
       <div className="sidebar">
         <button onClick={() => navigate('/calendar')}>Calendar</button>
+        {isAffiliate && (
+          <button onClick={() => navigate('/affiliate')} style={{ marginTop: '20px' }}>
+            Affiliate dashboard
+          </button>
+        )}
         {renderSubscriptionButton()}
       </div>
 
